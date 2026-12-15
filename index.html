@@ -1,146 +1,228 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For Nishi ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nishi ❤️</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #090914;
-      font-family: Arial, sans-serif;
-      overflow: hidden;
-    }
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #482044, #170e25 55%, #090813);
+  font-family: Georgia, serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow-x: hidden;
+  padding: 25px 15px;
+}
 
-    .container {
-      text-align: center;
-      padding: 25px;
-    }
+.container {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  z-index: 2;
+}
 
-    h1 {
-      font-size: clamp(2rem, 8vw, 4.5rem);
-      font-weight: 900;
-      background: linear-gradient(
-        90deg,
-        red, orange, yellow, lime,
-        cyan, blue, violet, red
-      );
-      background-size: 300%;
-      color: transparent;
-      background-clip: text;
-      -webkit-background-clip: text;
-      animation: rainbow 5s linear infinite;
-      text-shadow: 0 0 25px #ff00ff33;
-    }
+.heart {
+  font-size: 55px;
+  animation: beat 1.4s infinite;
+  margin-bottom: 20px;
+}
 
-    .heart {
-      font-size: 65px;
-      margin-top: 25px;
-      animation: heartbeat 1s infinite;
-    }
+h1 {
+  font-size: clamp(35px, 9vw, 55px);
+  color: #ff9acb;
+  text-shadow: 0 0 20px #ff4f9a;
+  margin-bottom: 18px;
+}
 
-    p {
-      color: white;
-      font-size: 18px;
-      margin-top: 20px;
-      letter-spacing: 2px;
-    }
+.subtitle {
+  font-size: 19px;
+  color: #f5d6e8;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
 
-    @keyframes rainbow {
-      0% { background-position: 0%; }
-      100% { background-position: 300%; }
-    }
+button {
+  background: linear-gradient(90deg, #ff4f91, #a855f7);
+  color: white;
+  border: none;
+  padding: 16px 27px;
+  border-radius: 35px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #ff4f9170;
+  transition: .3s;
+}
 
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.25); }
-    }
-  </style>
+button:active {
+  transform: scale(.95);
+}
+
+.message {
+  display: none;
+  margin-top: 30px;
+  padding: 24px;
+  border: 1px solid #ff9acb66;
+  border-radius: 20px;
+  background: #ffffff0d;
+  backdrop-filter: blur(10px);
+  line-height: 1.9;
+  color: #ffe2f0;
+  animation: appear 1s ease;
+}
+
+.message h2 {
+  color: #ff9acb;
+  margin-bottom: 15px;
+}
+
+.music {
+  margin: 25px auto 0;
+  padding: 15px;
+  background: #ffffff12;
+  border-radius: 18px;
+}
+
+.music p {
+  margin-bottom: 12px;
+  color: #ffb8d8;
+}
+
+/* Floating hearts */
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  font-size: 22px;
+  animation: floatUp 8s linear infinite;
+  opacity: .7;
+  pointer-events: none;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
 </head>
 
 <body>
-  <div class="container">
-    <h1>NISHI I LOVE YOU SO SO SO MUCH</h1>
-    <div class="heart">❤️</div>
-    <p>YOU ARE MY FOREVER 🌈</p>
+
+<div class="container">
+
+  <div class="heart">❤️</div>
+
+  <h1>Hey Nishi</h1>
+
+  <div class="subtitle">
+    I made something special for you...<br>
+    A little piece of my heart. 💗
   </div>
-</body> <!-- NISHI BACKGROUND MUSIC -->
-<div id="music-player">
-  <iframe
-    id="youtube-song"
-    width="200"
-    height="200"
-    src="https://www.youtube.com/embed/sQtWPcAyL6g?enablejsapi=1&playsinline=1"
-    title="Background Music"
-    allow="autoplay; encrypted-media"
-    style="position:fixed; left:-9999px; top:0; border:0;"
-  ></iframe>
+
+  <button onclick="openSurprise()">
+    TAP TO OPEN MY HEART ❤️
+  </button>
+
+  <div class="message" id="message">
+    <h2>NISHI, I LOVE YOU ❤️</h2>
+
+    No matter how far we are,<br>
+    you will always have a special place<br>
+    in my heart.
+
+    <br><br>
+
+    Distance can separate us physically,<br>
+    but nothing can change what I feel for you.
+
+    <br><br>
+
+    YOU ARE MY FOREVER. 🌹
+
+    <br><br>
+
+    <strong>Forever yours ❤️</strong>
+  </div>
+
+  <div class="music">
+    <p>🎵 Our Special Song</p>
+    <div id="youtube-player"></div>
+    <p style="font-size:12px;margin-top:10px;">
+      A song for you, Nishi ❤️
+    </p>
+  </div>
+
 </div>
 
-<button id="music-button" onclick="toggleMusic()">
-  🎵 Play Our Song
-</button>
-
 <script>
-  let playing = false;
+let player;
+let opened = false;
 
-  function toggleMusic() {
-    const player = document.getElementById("youtube-song");
-
-    if (!playing) {
-      player.contentWindow.postMessage(
-        JSON.stringify({
-          event: "command",
-          func: "playVideo",
-          args: []
-        }), "*"
-      );
-
-      document.getElementById("music-button").innerText =
-        "⏸ Pause Our Song";
-
-      playing = true;
-    } else {
-      player.contentWindow.postMessage(
-        JSON.stringify({
-          event: "command",
-          func: "pauseVideo",
-          args: []
-        }), "*"
-      );
-
-      document.getElementById("music-button").innerText =
-        "🎵 Play Our Song";
-
-      playing = false;
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('youtube-player', {
+    height: '200',
+    width: '200',
+    videoId: 'sQtWPcAyL6g',
+    playerVars: {
+      playsinline: 1,
+      controls: 1
     }
+  });
+}
+
+function openSurprise() {
+  document.getElementById('message').style.display = 'block';
+
+  if (player && !opened) {
+    player.playVideo();
+    opened = true;
   }
+}
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'floating';
+  heart.innerHTML = ['❤️','💗','💕','💖','🌸'][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 700);
 </script>
 
-<style>
-  #music-button {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 14px 25px;
-    border: none;
-    border-radius: 30px;
-    background: linear-gradient(90deg, #ff4f91, #a855f7);
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-    z-index: 999;
-  }
-</style>
+<script src="https://www.youtube.com/iframe_api"></script>
+
+</body>
 </html>
