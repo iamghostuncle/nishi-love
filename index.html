@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Nishi ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #090914;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 25px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 8vw, 4.5rem);
+      font-weight: 900;
+      background: linear-gradient(
+        90deg,
+        red, orange, yellow, lime,
+        cyan, blue, violet, red
+      );
+      background-size: 300%;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      animation: rainbow 5s linear infinite;
+      text-shadow: 0 0 25px #ff00ff33;
+    }
+
+    .heart {
+      font-size: 65px;
+      margin-top: 25px;
+      animation: heartbeat 1s infinite;
+    }
+
+    p {
+      color: white;
+      font-size: 18px;
+      margin-top: 20px;
+      letter-spacing: 2px;
+    }
+
+    @keyframes rainbow {
+      0% { background-position: 0%; }
+      100% { background-position: 300%; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>NISHI I LOVE YOU</h1>
+    <div class="heart">❤️</div>
+    <p>YOU ARE MY FOREVER 🌈</p>
+  </div>
+</body>
+</html>
