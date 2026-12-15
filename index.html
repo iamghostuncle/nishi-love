@@ -74,5 +74,73 @@
     <div class="heart">❤️</div>
     <p>YOU ARE MY FOREVER 🌈</p>
   </div>
-</body>
+</body> <!-- NISHI BACKGROUND MUSIC -->
+<div id="music-player">
+  <iframe
+    id="youtube-song"
+    width="200"
+    height="200"
+    src="https://www.youtube.com/embed/sQtWPcAyL6g?enablejsapi=1&playsinline=1"
+    title="Background Music"
+    allow="autoplay; encrypted-media"
+    style="position:fixed; left:-9999px; top:0; border:0;"
+  ></iframe>
+</div>
+
+<button id="music-button" onclick="toggleMusic()">
+  🎵 Play Our Song
+</button>
+
+<script>
+  let playing = false;
+
+  function toggleMusic() {
+    const player = document.getElementById("youtube-song");
+
+    if (!playing) {
+      player.contentWindow.postMessage(
+        JSON.stringify({
+          event: "command",
+          func: "playVideo",
+          args: []
+        }), "*"
+      );
+
+      document.getElementById("music-button").innerText =
+        "⏸ Pause Our Song";
+
+      playing = true;
+    } else {
+      player.contentWindow.postMessage(
+        JSON.stringify({
+          event: "command",
+          func: "pauseVideo",
+          args: []
+        }), "*"
+      );
+
+      document.getElementById("music-button").innerText =
+        "🎵 Play Our Song";
+
+      playing = false;
+    }
+  }
+</script>
+
+<style>
+  #music-button {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff4f91, #a855f7);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 999;
+  }
+</style>
 </html>
